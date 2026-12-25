@@ -5,4 +5,8 @@ const privacy = defineCollection({
   loader: glob({ base: "./src/content/privacy", pattern: "**/*.md" }),
 });
 
-export const collections = { privacy };
+const deleteAccount = defineCollection({
+  loader: glob({ base: "./src/content/delete-account", pattern: "**/*.md" }),
+});
+
+export const collections = { privacy, deleteAccount };
