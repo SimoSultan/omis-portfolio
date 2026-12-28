@@ -25,6 +25,7 @@ export const en = {
   project: {
     privacyCta: "view the privacy policy",
     privacyCriaLabel: "View the privacy policy",
+    deleteAccountCta: "delete account",
   },
   privacy: {
     title: "Privacy Policy",
