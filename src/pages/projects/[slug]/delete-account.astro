@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { projects, type Project } from "../../../data/projects";
+import { en } from "../../../i18n/en";
+import { getEntry, render } from "astro:content";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const entry = await getEntry("deleteAccount", project.slug);
+const rendered = entry ? await render(entry) : null;
+---
+
+<BaseLayout title={`${en.deleteAccount.title} — ${project.name} — ${en.site.title}`}>
+  <main
+    class="mx-auto flex min-h-dvh w-full max-w-3xl flex-col justify-center gap-6 px-[clamp(1.5rem,6vw,5rem)] py-32"
+  >
+    <p class="text-body font-bold lowercase tracking-wide text-muted">{project.name}</p>
+    <h1 class="text-title font-extrabold uppercase">{en.deleteAccount.title}</h1>
+    {
+      rendered ? (
+        <div class="policy-prose">
+          <rendered.Content />
+        </div>
+      ) : (
+        <p class="text-body text-muted">{en.deleteAccount.pending}</p>
+      )
+    }
+    <div class="flex flex-wrap gap-4">
+      <a href={`/projects/${project.slug}/privacy-policy`} class="pill w-fit">
+        {en.deleteAccount.privacyLinkLabel}
+      </a>
+      <a href={`/projects/${project.slug}`} class="pill w-fit">
+        {en.deleteAccount.backLabel(project.name)}
+      </a>
+    </div>
+  </main>
+</BaseLayout>

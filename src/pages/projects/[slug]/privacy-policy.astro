@@ -35,8 +35,13 @@ const rendered = policy ? await render(policy) : null;
         <p class="text-body text-muted">{en.privacy.pending}</p>
       )
     }
-    <a href={`/projects/${project.slug}`} class="pill w-fit">
-      {en.privacy.backLabel(project.name)}
-    </a>
+    <div class="flex flex-wrap gap-4">
+      <a href={`/projects/${project.slug}/delete-account`} class="pill w-fit">
+        {en.privacy.deleteAccountLinkLabel}
+      </a>
+      <a href={`/projects/${project.slug}`} class="pill w-fit">
+        {en.privacy.backLabel(project.name)}
+      </a>
+    </div>
   </main>
 </BaseLayout>

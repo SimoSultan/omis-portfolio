@@ -25,10 +25,18 @@ export const en = {
   project: {
     privacyCta: "view the privacy policy",
     privacyCriaLabel: "View the privacy policy",
+    deleteAccountCta: "delete account",
   },
   privacy: {
     title: "Privacy Policy",
     pending: "This privacy policy is currently being drafted. Please check back soon.",
     backLabel: (name: string) => `back to ${name}`,
+    deleteAccountLinkLabel: "delete your account",
+  },
+  deleteAccount: {
+    title: "Delete your account",
+    pending: "This page is currently being drafted. Please check back soon.",
+    backLabel: (name: string) => `back to ${name}`,
+    privacyLinkLabel: "view the privacy policy",
   },
 } as const;
