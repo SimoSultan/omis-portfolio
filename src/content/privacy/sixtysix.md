@@ -4,7 +4,8 @@ Sixty6 ("the App", "we", "us") is a habit and exercise-consistency tracker opera
 
 The App is a direct-to-consumer (B2C) mobile application distributed through the Apple App Store and Google Play Store (bundle/package `com.simosultan.sixty6`).
 
-**Privacy contact:** [{{email}}](mailto:{{email}})
+**Privacy contact:** [{{email}}](mailto:{{email}})  
+**Abuse / UGC reports:** in the App (report a user from their profile, or a pack from its screen), or [{{email}}](mailto:{{email}}) (use the subject "Sixty6 abuse report" for reports about users, packs, or goals)
 
 This policy explains what personal information we collect, why we collect it, where we store it (including on your device and on overseas services), and the rights you have under the *Privacy Act 1988* (Cth) and the 13 Australian Privacy Principles (APPs).
 
@@ -17,9 +18,9 @@ This policy explains what personal information we collect, why we collect it, wh
 - **By default your profile is public** and you appear on the global leaderboard (`is_public` defaults to `true`). Other users can see your name/username, avatar, goals and completion statistics. You can opt out (see APP 6 / Section 7).
 - Workout entries are **fitness information**, which the Privacy Act treats as health-adjacent sensitive information. We collect it only to run the App's core function, with your explicit consent at sign-in.
 - We use **Amplitude** (product analytics), **PostHog** (error/crash reporting), **Google** and **Apple** (sign-in), and **Expo's push notification service**. Some of these services are hosted overseas (primarily the United States).
-- On your device we store your **login session token** and UI preferences in unencrypted app storage (AsyncStorage); your push notification token is stored on our server.
+- On your device we store your **login session token** in the OS keychain/keystore (`expo-secure-store`) and UI preferences in unencrypted app storage (AsyncStorage); your push notification token is stored on our server.
 - We do not sell your personal information, and we do not run third-party advertising in the App.
-- You can access, correct, or request deletion of your data by emailing [{{email}}](mailto:{{email}}).
+- You can download a copy of your data and delete your account in the App (**Settings → Your data**); for anything else, email [{{email}}](mailto:{{email}}).
 
 ## 2. What we collect
 
@@ -116,14 +117,15 @@ Sixty6 runs on your iPhone, iPad, or Android device. On your device we store:
 
 | Item | Mechanism | Notes |
 |---|---|---|
-| Session token (JWT) | AsyncStorage (unencrypted app sandbox) | Grants you access to the API until you log out; anyone with a compromised/jailbroken device could read it |
+| Session token (JWT) | `expo-secure-store` (OS keychain/keystore) | Grants you access to the API until you log out; protected by the device's OS-backed secure storage |
 | Selected pack preference | AsyncStorage | UI convenience only |
+| Push notification rationale deferral | AsyncStorage | Remembers if you chose "Maybe later" so the permission request is not repeated |
 | Push notification token | OS-managed; registered with our server | Standard Expo notifications flow |
 | Amplitude / PostHog SDK state | SDK-managed caches | Analytics identifiers |
 
 **OS permissions requested:** push notifications (alerts, badges, sound). The App does **not** request camera, microphone, photos, contacts, background location, or health-records permissions in the current release.
 
-We do not currently encrypt the session token with the OS keychain/keystore; this is a recognised hardening item. The token is only valid against our HTTPS API and can be revoked by logging out (server-side session invalidation roadmap).
+The session token is stored in the OS keychain/keystore and is only valid against our HTTPS API. It is revoked server-side when you log out or delete your account.
 
 ## 7. Public profiles and leaderboards (APP 6, APP 10 — disclosure)
 
@@ -142,7 +144,7 @@ Workout entries themselves are not exposed individually to other users; others s
 
 You have the right to:
 
-- **Access** the personal information we hold about you. Request an export at [{{email}}](mailto:{{email}}) and we will provide a machine-readable copy of your account, goals, entries, packs and related records.
+- **Access** the personal information we hold about you. Download a JSON copy in the App: **Settings → Your data → Download my data**. If you can't access the App, request an export at [{{email}}](mailto:{{email}}) and we will provide a machine-readable copy of your account, goals, entries, packs and related records.
 - **Correct** your name, username, avatar, and goal data any time in the App. For anything we cannot correct in-App, email us.
 - **Delete your account and data.** You can delete your account in the App: **Settings → Your data → Delete account** (you'll be asked to confirm). Deletion is immediate and signs you out. If you can't access the App, email [{{email}}](mailto:{{email}}?subject=Delete%20my%20Sixty6%20account) with the subject "Delete my Sixty6 account" and your username. We delete your account and profile, goals, entries, pack memberships, pack invites, device tokens, and notification events. No personal data is retained for MVP; your username is reserved by a de-identified tombstone to prevent impersonation. See the [Delete your account](/projects/sixtysix/delete-account/) page for full details.
 - **Withdraw consent** for notifications (via OS settings) or for public leaderboard visibility (in-App setting), without losing access to core features.
